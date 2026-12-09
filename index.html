@@ -352,7 +352,7 @@ const mine=()=>rows[meId]||{};
 const myR=()=>mine().rosterId||myRoster;
 const rosterOf=uid=>ROSTER.find(r=>r.id===(rows[uid]||{}).rosterId);
 function save(patch){if(!db||!meId)return;const next=Object.assign({},mine(),patch);rows[meId]=next;pending=pending.then(()=>db.doc('team/'+meId).set(next)).catch(()=>setStatus('That change did not save. Check your connection and try again.',true));}
-function setStatus(t,off){const s=$('st');s.textContent=t;s.className='status'+(off?' off':'');}
+function setStatus(t,off){const s=$('st');s.textContent=t;s.className='status'+(off?' off':'');s.hidden=!t;}
 
 /* time, always in Munich */
 const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
@@ -495,7 +495,7 @@ const timer=setTimeout(offline,10000);
   if(!db||!user){clearTimeout(timer);offline();return;}
   meId=await user.id();
   if(!meId){clearTimeout(timer);offline();return;}
-  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online;online=true;setStatus('Live: votes, cards and ticks update for everyone as they happen.');if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
+  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online;online=true;setStatus('');if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
   db.collection('ideas').onSnapshot(s=>{ideas=s.docs.map(d=>{const x=d.data()||{};return {id:'idea-'+d.id,doc:d.id,t:String(x.t||'').slice(0,40),why:String(x.why||'').slice(0,140),by:String(x.by||''),uid:x.uid,at:+x.at||0,ic:'lightbulb'};}).filter(x=>x.t).sort((a,b)=>a.at-b.at);renderBallot();icons();},()=>{});
   BEATS.forEach(([id])=>db.doc('sheet/beat_'+id).onSnapshot(s=>{const d=s.exists?s.data():null;demo=Object.assign({},demo,{[id]:d&&typeof d.v==='string'?d.v:''});renderBeats();},()=>{}));
  }catch(e){clearTimeout(timer);offline();}
