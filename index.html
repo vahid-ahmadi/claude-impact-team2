@@ -380,7 +380,7 @@ function tick(){
  document.querySelectorAll('#planL li').forEach((li,i)=>li.classList.toggle('now',i===cur));
  const marks=[...new Set(PLAN.flatMap(p=>[p[0],p[1]]))].map(t=>({t,ms:at(t)})).filter(x=>x.ms>n).sort((a,b)=>a.ms-b.ms);
  const stub=$('stub');
- $('cdn').innerHTML=cur>=0?'<b>Now</b> '+esc(PLAN[cur][3])+' until '+PLAN[cur][1]:(n<T0?'Starts Thu 10 Dec, Munich time':'');
+ $('cdn').innerHTML=cur>=0?'<b>Now</b> '+esc(PLAN[cur][3])+' until '+PLAN[cur][1]:'';$('cdn').hidden=cur<0;
  if(!marks.length){$('cd').textContent='Wrap';$('cdw').textContent='Thank you, Team 2';stub.classList.remove('hot');return;}
  const nx=marks[0];const starts=PLAN.find(p=>p[0]===nx.t);
  const label=nx.t==='16:45'?'Repo deadline':starts?starts[3]:'Wrap';
