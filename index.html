@@ -38,38 +38,63 @@ nav a:hover{background:var(--panel)}
 nav a.active{background:var(--ink);color:var(--bg)}
 nav a{transition:background .2s,color .2s}
 nav{position:sticky;top:0}
-header{padding-top:clamp(24px,4vw,44px)}
+header{padding-top:clamp(56px,6vw,76px)}
 .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
 .stub{border:2px solid var(--ink);border-radius:12px;padding:12px 22px;min-width:260px;position:relative;background:var(--panel)}
 .stub::before,.stub::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg)}
 .stub::before{left:-10px;border-right:2px solid var(--ink)}
 .stub::after{right:-10px;border-left:2px solid var(--ink)}
-.stub .k{font-size:14px;color:var(--mute)}
+.stub .k{font-size:14px;color:var(--mute);display:flex;align-items:center;gap:8px}
+.live{display:inline-flex;align-items:center;gap:5px;font:600 11px "IBM Plex Mono",monospace;color:var(--sig)}
+.live::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sig);animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+@media(prefers-reduced-motion:reduce){.live::before{animation:none}}
+.stub .unit{font-size:12px;color:var(--mute);margin-top:2px}
 .stub .big{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:clamp(40px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
 .stub .what{font-weight:600}
 .stub.hot .big{color:var(--sig)}
-.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:2px solid var(--ink);border-width:2px 0 2px 2px;margin-top:22px}
-.boxes div{border-right:2px solid var(--ink);padding:8px 12px}
+.stub .unit{display:none}
+.stub .what{font-size:17px;margin:2px 0 4px}
+.nowtxt{font-size:14px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--hair)}
+.nowtxt:empty{display:none}
+.nowtxt b{background:var(--mark);color:#121316;padding:0 4px;border-radius:3px}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:2px solid var(--ink);border-width:2px 0 0 2px;margin-top:22px}
+.boxes div{border-right:2px solid var(--ink);border-bottom:2px solid var(--ink);padding:8px 12px}
 .boxes b{display:block;font-size:13px;font-weight:500;color:var(--mute)}
 .boxes span{font-weight:600}
 .strip{margin-top:22px}
 .tl{position:relative;height:118px;border-bottom:2px solid var(--ink)}
-.blk{position:absolute;top:22px;bottom:0;border-left:2px solid var(--bg);padding:8px 8px;overflow:hidden;font-size:13px;line-height:1.25}
-.blk b{display:block;font-size:14px}
+.blk{position:absolute;top:22px;bottom:0;border-left:2px solid var(--bg);padding:8px 8px;overflow:hidden;font-size:12px;line-height:1.2;display:flex;flex-direction:column;gap:4px}
+.blk b{display:block;font-size:13px;font-weight:600}
+.blk .bt{font:500 11px "IBM Plex Mono",monospace;opacity:.75;white-space:nowrap}
+.blk svg.lucide{width:18px;height:18px;flex:none}
+.blk.narrow{align-items:center;padding:8px 2px}
+.blk{cursor:pointer;transition:transform .15s,box-shadow .15s,filter .15s;outline-offset:-3px}
+.blk:hover,.blk:focus-visible,.blk.hl{transform:translateY(-6px);box-shadow:0 6px 0 var(--ink);z-index:4;filter:saturate(1.3)}
+.tip{position:absolute;top:calc(100% + 12px);z-index:6;width:min(280px,80vw);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 12px;font-size:14px;line-height:1.4;pointer-events:none;opacity:0;transition:opacity .12s}
+.tip.on{opacity:1}
+.tip b{display:block;font-size:15px}
+.tip .tt{font:600 12px "IBM Plex Mono",monospace;opacity:.8}
+.tip .ts{display:inline-block;margin-top:6px;font:600 11px "IBM Plex Mono",monospace;border:1px solid currentColor;border-radius:4px;padding:1px 6px;opacity:.85}
+.plan li.hl{background:color-mix(in srgb,var(--build) 70%,transparent)}
+@media(prefers-reduced-motion:reduce){.blk{transition:none}}
 .blk.meet,.blk.break{background:var(--meet)}
 .blk.build{background:var(--build)}
 .blk.scope{background:var(--mark)}
 .blk.demo,.blk.ship{background:var(--demo)}
 .blk.official{background:var(--ink);color:var(--bg)}
 .tick{position:absolute;top:0;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.tick.first{transform:none}
 .dead{position:absolute;top:14px;bottom:-8px;width:3px;background:var(--sig);z-index:2}
-.dead span{position:absolute;top:-16px;left:6px;font:600 12px "IBM Plex Mono",monospace;color:var(--sig);white-space:nowrap}
+.dead span{position:absolute;top:auto;bottom:-16px;left:50%;transform:translateX(-50%);font:600 12px "IBM Plex Mono",monospace;color:var(--sig);white-space:nowrap;background:var(--bg);padding:0 3px}
 .nowl{position:absolute;top:14px;bottom:-8px;width:3px;background:var(--ink);z-index:3;display:none}
 .nowl::after{content:"now";position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:600 12px "IBM Plex Mono",monospace;background:var(--mark);color:#121316;padding:0 4px;border-radius:3px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
 .step{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
 .step .num{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:40px;line-height:.9}
 .step p{margin:0;font-size:15px}
+a.step{color:inherit;text-decoration:none;transition:background .15s}
+a.step:hover{background:var(--hair)}
 .step b{display:block;font-size:16px}
 .step select{margin-top:8px;width:100%}
 select,input[type=text],textarea{font:16px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:9px 10px;min-height:44px}
@@ -84,20 +109,20 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .stamp{display:inline-block;border:1.5px solid var(--sig);color:var(--sig);font:600 12px/1.3 "IBM Plex Mono",monospace;padding:2px 8px;border-radius:4px;transform:rotate(-2deg);white-space:nowrap}
 .names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .nm{border:2px solid var(--ink);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
-.nm.lead{background:var(--mark);color:#121316}
-.nm.lead p,.nm.lead .tally{color:#3a3a2a}
-.nm.lead button{border-color:#121316;color:#121316;background:transparent}
-.nm.lead button.on{background:#121316;color:#ffdc2e}
+.nm.top{background:var(--mark);color:#121316}
+.nm.top p,.nm.top .tally{color:#3a3a2a}
+.nm.top button{border-color:#121316;color:#121316;background:transparent}
+.nm.top button.on{background:#121316;color:#ffdc2e}
 .nm h3{font-size:26px}
 .nm p{margin:0;font-size:15px;color:var(--mute);flex:1}
 .votes{display:flex;gap:6px;min-height:30px;align-items:center}
 .pip{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--hair);display:grid;place-items:center;font:600 11px "IBM Plex Mono",monospace}
 .pip.f{border:0;background:var(--ink);color:var(--bg)}
-.nm.lead .pip{border-color:#8a7a20}.nm.lead .pip.f{background:#121316;color:#ffdc2e}
+.nm.top .pip{border-color:#8a7a20}.nm.top .pip.f{background:#121316;color:#ffdc2e}
 .tally{font-size:13px;color:var(--mute)}
 .nm.idea{border-style:dashed}
 .nm .by{font-size:13px;color:var(--mute)}
-.nm.lead .by{color:#3a3a2a}
+.nm.top .by{color:#3a3a2a}
 .nm .rm{border:0;background:none;padding:4px 0;min-height:auto;font-weight:500;font-size:13px;color:var(--mute);text-decoration:underline;align-self:flex-start}
 .addname{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-top:14px;padding:16px;border:2px dashed var(--hair);border-radius:12px}
 .addname .row input{flex:1 1 180px}
@@ -155,15 +180,36 @@ h2 svg.lucide{width:.8em;height:.8em;vertical-align:-.04em;margin-right:4px}
 nav a svg.lucide,.boxes b svg.lucide{margin-right:3px}
 .nmi{width:46px;height:46px;border-radius:12px;background:var(--panel);display:grid;place-items:center}
 .nmi svg.lucide{width:26px;height:26px}
-.nm.lead .nmi{background:rgba(255,255,255,.6)}
+.nm.top .nmi{background:rgba(255,255,255,.6)}
 .plan .ic{width:22px;height:22px;margin-top:2px}
 .plan .ic svg.lucide{width:22px;height:22px}
-.plan li{grid-template-columns:7.5em 22px minmax(0,1fr)!important}
+.plan li{grid-template-columns:7.5em 22px minmax(0,1fr);border-left:6px solid var(--meet)}
+.plan li.build{border-left-color:var(--build)}
+.plan li.scope{border-left-color:var(--mark)}
+.plan li.demo,.plan li.ship{border-left-color:var(--demo)}
+.plan li.official{border-left-color:var(--ink)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:26px;font-size:13px;color:var(--mute)}
+.legend .sw{display:inline-block;width:12px;height:12px;margin:0 6px 0 0;vertical-align:-1px;border-radius:3px}
+.legend .lh{margin-left:auto}
+.blk.scope{color:#121316}
 .plan li.sig.now .t,.plan li.sig.now b{color:var(--ink)}
 .empty{color:var(--mute);font-size:13px;text-align:left!important;font-style:italic}
-@media(max-width:600px){.boxes{border-width:0 0 2px 2px}.boxes div{border-top:2px solid var(--ink)}}
 @media(max-width:860px){.two,.steps{grid-template-columns:minmax(0,1fr)}.two section+section{padding-top:24px}}
-@media(max-width:700px){.tl{display:none}.top{grid-template-columns:minmax(0,1fr)}.stub{min-width:0}.plan li{grid-template-columns:6.4em 12px minmax(0,1fr);gap:10px}}
+@media(max-width:700px){.tl{height:64px}.blk b,.blk .bt,.tick:nth-child(even){display:none}.blk{padding:8px 2px;align-items:center}.legend .lh{margin-left:0}.top{grid-template-columns:minmax(0,1fr)}.stub{min-width:0}.plan li{grid-template-columns:6.4em 12px minmax(0,1fr);gap:10px}}
+@media(max-width:600px){
+.boxes{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.boxes div:last-child{grid-column:1/-1}
+.plan li{grid-template-columns:24px minmax(0,1fr);grid-template-areas:"ic t" "ic b";gap:2px 12px;padding:12px 4px 12px 8px}
+.plan .ic{grid-area:ic}.plan .t{grid-area:t;font-size:13px;color:var(--mute)}.plan li>div{grid-area:b}
+.nm{display:grid;grid-template-columns:40px minmax(0,1fr);gap:6px 12px;padding:14px}
+.nm .nmi{width:40px;height:40px;grid-row:span 1}
+.nm h3{font-size:22px;align-self:center}
+.nm>*:not(.nmi):not(h3){grid-column:1/-1}
+.step{padding:12px 14px}.step .num{font-size:32px}
+h1{font-size:44px}
+th{font-size:11px;padding:6px 3px}td{padding:10px 3px}
+.addname{grid-template-columns:minmax(0,1fr)}.addname .nmi{display:none}
+}
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
 </style>
 </head>
@@ -174,7 +220,7 @@ nav a svg.lucide,.boxes b svg.lucide{margin-right:3px}
       <h1>Team 2 call sheet</h1>
       <p class="lead">Claude Impact Lab, Munich. One page so the five of us arrive knowing each other, with a name, a rough plan and a demo outline before building starts at 09:30.</p>
     </div>
-    <div class="stub" id="stub"><div class="k">Next up</div><div class="big" id="cd">--:--</div><div class="what" id="cdw">Loading</div></div>
+    <div class="stub" id="stub"><div class="k">Next up <span class="live">live</span></div><div class="what" id="cdw">Loading</div><div class="big" id="cd">--:--</div><div class="unit" id="cdu"></div><div class="nowtxt" id="cdn"></div></div>
   </div>
   <div class="boxes">
     <div><b><i data-lucide="calendar"></i> Date</b><span>Thu 10 December</span></div>
@@ -183,21 +229,21 @@ nav a svg.lucide,.boxes b svg.lucide{margin-right:3px}
     <div><b><i data-lucide="git-branch"></i> Repo due</b><span class="mono" style="color:var(--sig)">16:45</span></div>
     <div><b><i data-lucide="presentation"></i> Demos</b><span class="mono">17:00</span></div>
   </div>
-  <div class="strip" aria-hidden="true"><div class="tl" id="tl"></div></div>
+  <div class="strip"><div class="tl" id="tl"></div><div class="legend"><span><i class="sw build"></i>Build</span><span><i class="sw scope"></i>Decide</span><span><i class="sw demo"></i>Demo and ship</span><span><i class="sw meet"></i>Meet and lunch</span><span><i class="sw official"></i>Organisers</span><span class="lh">Hover or tap a block for details</span></div></div>
 </header>
 
-<nav aria-label="Sections"><div class="wrap"><a href="#vote"><i data-lucide="vote"></i> Vote on a name</a><a href="#plan"><i data-lucide="route"></i> Day plan</a><a href="#team"><i data-lucide="users"></i> The team</a><a href="#kick"><i data-lucide="list-checks"></i> First ten minutes</a><a href="#demo"><i data-lucide="mic"></i> Demo script</a><a href="#rules"><i data-lucide="shield-check"></i> Rules</a></div></nav>
+<nav aria-label="Sections"><div class="wrap"><a href="#vote"><i data-lucide="vote"></i> Vote on a name</a><a href="#plan"><i data-lucide="route"></i> Day plan</a><a href="#team"><i data-lucide="users"></i> The team</a><a href="#kick"><i data-lucide="list-checks"></i> Checklist</a><a href="#demo"><i data-lucide="mic"></i> Demo script</a><a href="#rules"><i data-lucide="shield-check"></i> Rules</a></div></nav>
 
 <main class="wrap">
   <div class="steps">
     <div class="step"><div class="num">1</div><div><b><i data-lucide="user-round"></i> Say who you are</b><p>So your vote and ticks show your initials.</p>
       <label for="me" class="note" style="display:block">I am</label><select id="me"><option value="">Choose your name</option></select><p class="note" id="meNote"></p></div></div>
-    <div class="step"><div class="num">2</div><div><b><i data-lucide="vote"></i> Vote for a team name</b><p>One vote each, change it any time. Everyone sees the count live.</p></div></div>
-    <div class="step"><div class="num">3</div><div><b><i data-lucide="id-card"></i> Check your card</b><p>Fix your intro and tick what you're strong at.</p></div></div>
+    <a class="step" href="#vote"><div class="num">2</div><div><b><i data-lucide="vote"></i> Vote for a team name</b><p>One vote each. Tap another name to switch, or tap your vote again to undo it. Everyone sees the count live.</p></div></a>
+    <a class="step" href="#team"><div class="num">3</div><div><b><i data-lucide="id-card"></i> Check your card</b><p>Fix your intro and tick what you're strong at.</p></div></a>
   </div>
 
   <section id="vote">
-    <div class="sh"><h2><i data-lucide="vote"></i> Vote on a name</h2><p>"Second Opinion" came from the team. The other four are alternatives from Claude, each with the thinking behind it.</p></div>
+    <div class="sh"><h2><i data-lucide="vote"></i> Vote on a name</h2><p>"Second Opinion" came from the team. The other two are alternatives from Claude, each with the thinking behind it.</p></div>
     <div class="status" id="st">Connecting to the shared ballot…</div>
     <div class="names" id="ballot"></div>
     <form class="addname" id="addForm" autocomplete="off">
@@ -225,7 +271,7 @@ nav a svg.lucide,.boxes b svg.lucide{margin-right:3px}
       <div class="scroll"><table><thead id="skH"></thead><tbody id="skB"></tbody></table></div>
     </section>
     <section id="kick">
-      <div class="sh"><h2><i data-lucide="list-checks"></i> First ten minutes</h2></div>
+      <div class="sh"><h2><i data-lucide="list-checks"></i> Team checklist</h2></div>
       <p class="note" style="margin:-8px 0 12px">Shared: anyone can tick, and everyone sees who did.</p>
       <ul class="check" id="chk"></ul>
     </section>
@@ -269,23 +315,21 @@ const ROSTER=[
 const NAMES=[
  {id:'second-opinion',ic:'messages-square',t:'Second Opinion',why:'Proposed by the team. A good AI tool should be the second opinion you can trust, never the only one.'},
  {id:'glass-box',ic:'box',t:'Glass Box',why:'The opposite of a black box: AI whose reasoning and sources you can see. It fits a day where all code must be open.'},
- {id:'fuenf-sinne',ic:'hand',t:'Fünf Sinne',why:'"Five senses": five people, each reading the problem a different way (law, product, AI, data and design).'},
- {id:'proof-of-impact',ic:'badge-check',t:'Proof of Impact',why:'A twist on "proof of work" for an Impact Lab. We don\'t claim impact, we demo it working.'},
- {id:'foehn',ic:'wind',t:'Föhn',why:'The warm Munich wind that clears the air until you can see the Alps. We turn a foggy problem into a clear view.'}
+ {id:'proof-of-impact',ic:'badge-check',t:'Proof of Impact',why:'A twist on "proof of work" for an Impact Lab. We don\'t claim impact, we demo it working.'}
 ];
 const PLAN=[
- ['09:00','09:30','meet','Meet the team','Coffee, quick intros, read the problems on the wall.',0,'coffee'],
- ['09:30','10:00','scope','Pick and scope','Choose one problem, write the one-sentence pitch, split roles, create the repo.',0,'target'],
- ['10:00','12:30','build','Build version one','The thinnest thing that works end to end, built with Claude Code.',0,'hammer'],
- ['12:30','13:00','break','Lunch and check-in','Food truck. Five minutes on what works, what is blocked and what we cut.',0,'utensils'],
- ['13:00','15:30','build','Make it real','A real user path and real data, fix what breaks, make it clear on screen.',0,'wrench'],
- ['15:30','16:15','demo','Freeze and rehearse','No new features. Run the two-minute demo three times.',0,'timer'],
- ['16:15','16:45','ship','Ship the repo','README, MIT licence, no secrets, submit the link by 16:45.',1,'upload'],
- ['16:45','17:00','demo','Get ready to plug in','Laptop charged, adapter in, demo open in one tab.',0,'plug'],
- ['17:00','18:00','official','Demos','Two minutes plus 30 seconds of questions.',0,'presentation'],
+ ['09:00','09:30','meet','Meet and read the wall','Intros, then everyone reads the problems alone and brings a top two. Vahid creates the public repo with .gitignore and MIT licence before any code.',0,'coffee'],
+ ['09:30','10:00','scope','Pick it, write the demo first','Decide by 09:40. Write the one-sentence pitch and the four demo beats, then build only what the beats show. Name owners: build, demo driver, README, and one person saving Claude prompts and screenshots.',0,'target'],
+ ['10:00','12:15','build','Walking skeleton','One path from input to result on screen, fake data allowed, built with Claude Code. 11:15 stand-up: five minutes, who is blocked.',0,'hammer'],
+ ['12:15','13:00','break','Lunch, show and cut','Before food: run it end to end on the demo laptop. Over food: agree what we cut. Submit the repo link now if the form allows.',0,'utensils'],
+ ['13:00','15:00','build','Make the demo path real','Real data on the demo path only, nothing the beats do not show. Our product lead drafts the README. Test the laptop on the projector if we can. 14:00 stand-up.',0,'wrench'],
+ ['15:00','15:45','demo','Freeze, record, rehearse','No new features, only fixes on the demo path. Record a two-minute screen capture as the fallback. First timed run.',0,'video'],
+ ['15:45','16:45','ship','Ship the repo','README, MIT licence, secrets check, fresh clone runs. Aim to submit by 16:30; 16:45 is the hard limit. Speakers do two more timed runs meanwhile.',1,'upload'],
+ ['16:45','17:00','demo','Plug-in drill','Charger and adapter in, demo open in one tab, notifications off, zoom up, recording ready. Nobody touches the code.',0,'plug'],
+ ['17:00','18:00','official','Demos','Two minutes plus 30 seconds of questions. Problem, live thing, how we built it with Claude, what is next.',0,'presentation'],
  ['18:00','18:30','official','Winners','',0,'trophy']
 ];
-const CHECKS=[['repo','Public GitHub repo created'],['collab','All five added as collaborators'],['licence','MIT licence file added'],['env','.env in .gitignore, no keys committed'],['credits','Claude Code and API credits working'],['adapter','Display adapter tested for the demo'],['submit','Repo link submitted by 16:45']];
+const CHECKS=[['repo','Public GitHub repo created'],['collab','All five added as collaborators'],['licence','MIT licence file added'],['env','.env in .gitignore, no keys committed'],['credits','Claude Code and API credits working'],['adapter','Display adapter tested for the demo'],['readme','README written'],['fallback','Fallback demo recording saved'],['submit','Repo link submitted by 16:45']];
 const BEATS=[['p1','The problem and who it helps','One sentence.'],['p2','The working thing, live','What we click, in order.'],['p3','How we built it with Claude','The one thing worth telling.'],['p4','What we would do next','One step, not a roadmap.']];
 
 let db=null,meId=null,online=false,rows={},demo={},editing=false,pending=Promise.resolve();const bt={};
@@ -303,9 +347,18 @@ const at=t=>{const[h,m]=t.split(':');return Date.UTC(2026,11,10,+h,+m);};
 const T0=at('09:00'),T1=at('18:30'),pct=t=>(at(t)-T0)/(T1-T0)*100;
 function drawStrip(){
  const ticks=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
- $('tl').innerHTML=ticks.map(t=>`<span class="tick" style="left:${pct(t)}%">${t}</span>`).join('')+
-  PLAN.map(p=>{const w=pct(p[1])-pct(p[0]);return `<div class="blk ${p[2]}" style="left:${pct(p[0])}%;width:${w}%" title="${esc(p[0]+' '+p[3])}">${w>7?`<b>${esc(p[3])}</b>`:''}</div>`;}).join('')+
-  `<div class="dead" style="left:${pct('16:45')}%"><span>repo 16:45</span></div><div class="nowl" id="nowl"></div>`;
+ $('tl').innerHTML=ticks.map((t,i)=>`<span class="tick ${i===0?'first':''}" style="left:${pct(t)}%">${t}</span>`).join('')+
+  PLAN.map((p,i)=>{const w=pct(p[1])-pct(p[0]);const wide=w>9;return `<div class="blk ${p[2]} ${wide?'':'narrow'}" data-i="${i}" tabindex="0" role="button" aria-label="${esc(p[0]+' to '+p[1]+', '+p[3])}" style="left:${pct(p[0])}%;width:${w}%" title="${esc(p[0]+'–'+p[1]+' '+p[3])}"><i data-lucide="${p[6]}"></i>${wide?`<b>${esc(p[3])}</b><span class="bt">${p[0]}–${p[1]}</span>`:''}</div>`;}).join('')+
+  `<div class="dead" style="left:${pct('16:45')}%"><span>repo 16:45</span></div><div class="nowl" id="nowl"></div><div class="tip" id="tip" role="tooltip"></div>`;
+ const tl=$('tl');
+ const show=el=>{const p=PLAN[+el.dataset.i];const tip=$('tip');tip.innerHTML=`<span class="tt">${p[0]}–${p[1]}</span><b>${esc(p[3])}</b>${p[4]?esc(p[4]):''}<br><span class="ts">${p[2]==='official'?'Organisers':'Claude suggestion'}</span>`;const W=tl.clientWidth,L=el.offsetLeft+el.offsetWidth/2,tw=Math.min(280,W*.8);tip.style.left=Math.max(0,Math.min(W-tw,L-tw/2))+'px';tip.classList.add('on');document.querySelectorAll('#planL li').forEach((li,j)=>li.classList.toggle('hl',j===+el.dataset.i));};
+ const hide=()=>{$('tip').classList.remove('on');document.querySelectorAll('#planL li.hl').forEach(li=>li.classList.remove('hl'));};
+ tl.addEventListener('mouseover',e=>{const el=e.target.closest('.blk');if(el)show(el);});
+ tl.addEventListener('mouseleave',hide);
+ tl.addEventListener('focusin',e=>{const el=e.target.closest('.blk');if(el)show(el);});
+ tl.addEventListener('focusout',hide);
+ tl.addEventListener('click',e=>{const el=e.target.closest('.blk');if(!el)return;const li=document.querySelectorAll('#planL li')[+el.dataset.i];if(li){li.scrollIntoView({behavior:'smooth',block:'center'});li.classList.add('hl');setTimeout(()=>li.classList.remove('hl'),1600);}});
+ tl.addEventListener('keydown',e=>{if((e.key==='Enter'||e.key===' ')&&e.target.closest('.blk')){e.preventDefault();e.target.click();}});
 }
 function tick(){
  const n=nowMuc();let cur=-1;PLAN.forEach((p,i)=>{if(at(p[0])<=n&&n<at(p[1]))cur=i;});
@@ -313,16 +366,20 @@ function tick(){
  document.querySelectorAll('#planL li').forEach((li,i)=>li.classList.toggle('now',i===cur));
  const marks=[...new Set(PLAN.flatMap(p=>[p[0],p[1]]))].map(t=>({t,ms:at(t)})).filter(x=>x.ms>n).sort((a,b)=>a.ms-b.ms);
  const stub=$('stub');
+ $('cdn').innerHTML=cur>=0?'<b>Now</b> '+esc(PLAN[cur][3])+' until '+PLAN[cur][1]:(n<T0?'Starts Thu 10 Dec, Munich time':'');
  if(!marks.length){$('cd').textContent='Wrap';$('cdw').textContent='Thank you, Team 2';stub.classList.remove('hot');return;}
  const nx=marks[0];const starts=PLAN.find(p=>p[0]===nx.t);
  const label=nx.t==='16:45'?'Repo deadline':starts?starts[3]:'Wrap';
  let s=Math.floor((nx.ms-n)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
- $('cd').textContent=d>0?`${d}d ${h}h ${String(m).padStart(2,'0')}m`:`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
- $('cdw').textContent=`${label} at ${nx.t}`;
+ const p2=x=>String(x).padStart(2,'0');
+ $('cd').textContent=d>0?`${d}d ${h}h ${p2(m)}m`:`${h}:${p2(m)}:${p2(sec)}`;
+ $('cdu').textContent=d>0?'days, hours, minutes':'hours : minutes : seconds';
+ const today=n>=at('00:00');
+ $('cdw').textContent=`${label}, ${today?'today':'Thursday'} at ${nx.t}`;
  stub.classList.toggle('hot',nx.t==='16:45'||(d===0&&h===0&&m<15));
 }
 const icons=()=>{try{if(window.lucide)window.lucide.createIcons();}catch(e){}};
-function renderPlan(){$('planL').innerHTML=PLAN.map(p=>`<li class="${p[5]?'sig':''}"><span class="t">${p[0]}–${p[1]}</span><span class="ic"><i data-lucide="${p[6]}"></i></span><div><b>${esc(p[3])}</b>${p[4]?`<p>${esc(p[4])}</p>`:''}</div></li>`).join('');}
+function renderPlan(){$('planL').innerHTML=PLAN.map(p=>`<li class="${p[2]} ${p[5]?'sig':''}"><span class="t">${p[0]}–${p[1]}</span><span class="ic"><i data-lucide="${p[6]}"></i></span><div><b>${esc(p[3])}</b>${p[4]?`<p>${esc(p[4])}</p>`:''}</div></li>`).join('');}
 
 function renderPicker(){
  const taken={};for(const u in rows){if(u!==meId&&rows[u].rosterId)taken[rows[u].rosterId]=1;}
@@ -337,12 +394,12 @@ function renderBallot(){
  const count={},who={};ALL.forEach(x=>{count[x.id]=0;who[x.id]=[];});
  const seen={};
  for(const u in rows){const v=rows[u].vote;const key=rows[u].rosterId||u;if(count[v]!==undefined&&!seen[key]){seen[key]=1;count[v]++;const r=rosterOf(u);who[v].push(r?r.ini:'?');}}
- const max=Math.max(0,...Object.values(count));const myVote=mine().vote;const can=online&&!!myR();
- $('ballot').innerHTML=ALL.map(x=>{const c=count[x.id];const lead=max>0&&c===max;
+ const max=Math.max(0,...Object.values(count));const tied=Object.values(count).filter(v=>v===max).length>1;const myVote=mine().vote;const can=online&&!!myR();
+ $('ballot').innerHTML=ALL.map(x=>{const c=count[x.id];const lead=max>0&&c===max&&!tied;const tie=max>0&&c===max&&tied;
   const byR=x.doc?ROSTER.find(r=>r.id===x.by):null;
   const extra=x.doc?`<span class="by">Suggested by ${esc(byR?byR.name.split(' ')[0]:'a teammate')}</span>${x.uid===meId?`<button class="rm" data-rm="${esc(x.doc)}">Remove my suggestion</button>`:''}`:'';
   const pips=Array.from({length:5},(_,i)=>i<who[x.id].length?`<span class="pip f">${esc(who[x.id][i])}</span>`:'<span class="pip"></span>').join('');
-  return `<div class="nm ${lead?'lead':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${lead?', leading':''}</div><button data-v="${x.id}" class="${myVote===x.id?'on':''}" ${can?'':'disabled'} aria-pressed="${myVote===x.id}">${myVote===x.id?'Your vote':'Vote'}</button></div>`;}).join('');
+  return `<div class="nm ${lead?'top':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${tie?', tied':lead?', leading':''}</div><button data-v="${x.id}" class="${myVote===x.id?'on':''}" ${can?'':'disabled'} aria-pressed="${myVote===x.id}" title="${myVote===x.id?'Tap again to take your vote back':'Vote for this name'}">${myVote===x.id?'Your vote, tap to undo':can?'Vote':online?'Pick your name first':'Offline'}</button></div>`;}).join('');
 }
 function cardData(r){let d=null;for(const u in rows){if(rows[u].rosterId===r.id&&(rows[u].intro||rows[u].chips||rows[u].wants))d=rows[u];}return d||{};}
 function renderCards(){
@@ -382,7 +439,7 @@ function budget(){let tot=0;BEATS.forEach(([id])=>{const w=($('b_'+id).value.tri
 function renderAll(){renderPicker();renderBallot();renderCards();renderSkills();renderChecks();renderBeats();icons();}
 
 document.addEventListener('click',e=>{
- const v=e.target.closest('[data-v]');if(v&&!v.disabled){save({vote:v.dataset.v,rosterId:myR()});renderAll();return;}
+ const v=e.target.closest('[data-v]');if(v&&!v.disabled){const undo=mine().vote===v.dataset.v;save({vote:undo?null:v.dataset.v,rosterId:myR()});renderAll();return;}
  const ed=e.target.closest('[data-edit]');if(ed)openEdit(ed.dataset.edit);
  const rm=e.target.closest('[data-rm]');if(rm&&db){db.doc('ideas/'+rm.dataset.rm).delete().catch(()=>setStatus('Could not remove that suggestion. Try again.',true));}
 });
@@ -399,7 +456,7 @@ $('addForm').addEventListener('submit',e=>{
 });
 $('me').addEventListener('change',e=>{myRoster=e.target.value;try{localStorage.setItem('team2.roster',myRoster)}catch(x){}if(online)save({rosterId:myRoster});editing=false;renderAll();});
 $('chk').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const set=new Set(mine().checks||[]);e.target.checked?set.add(id):set.delete(id);save({checks:[...set],rosterId:myR()});renderChecks();icons();});
-$('beats').addEventListener('input',e=>{const id=e.target.dataset.b;if(!id)return;budget();clearTimeout(bt[id]);bt[id]=setTimeout(()=>{bt[id]=0;if(!db)return;demo=Object.assign({},demo,{[id]:$('b_'+id).value});db.doc('sheet/demo').set(demo).catch(()=>setStatus('The demo draft did not save. Try again.',true));},800);});
+$('beats').addEventListener('input',e=>{const id=e.target.dataset.b;if(!id)return;budget();clearTimeout(bt[id]);bt[id]=setTimeout(()=>{bt[id]=0;if(!db)return;demo=Object.assign({},demo,{[id]:$('b_'+id).value});db.doc('sheet/beat_'+id).set({v:demo[id]}).catch(()=>setStatus('The demo draft did not save. Try again.',true));},800);});
 
 function offline(){if(online)return;setStatus('Voting is offline in this view. You can read everything here; reply-all with your vote instead.',true);renderAll();}
 /* highlight the nav link for the section in view */
@@ -425,7 +482,7 @@ const timer=setTimeout(offline,10000);
   if(!meId){clearTimeout(timer);offline();return;}
   db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online;online=true;setStatus('Live: votes, cards and ticks update for everyone as they happen.');if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
   db.collection('ideas').onSnapshot(s=>{ideas=s.docs.map(d=>{const x=d.data()||{};return {id:'idea-'+d.id,doc:d.id,t:String(x.t||'').slice(0,40),why:String(x.why||'').slice(0,140),by:String(x.by||''),uid:x.uid,at:+x.at||0,ic:'lightbulb'};}).filter(x=>x.t).sort((a,b)=>a.at-b.at);renderBallot();icons();},()=>{});
-  db.doc('sheet/demo').onSnapshot(s=>{demo=s.exists?Object.assign({},s.data()):{};renderBeats();},()=>{});
+  BEATS.forEach(([id])=>db.doc('sheet/beat_'+id).onSnapshot(s=>{const d=s.exists?s.data():null;demo=Object.assign({},demo,{[id]:d&&typeof d.v==='string'?d.v:''});renderBeats();},()=>{}));
  }catch(e){clearTimeout(timer);offline();}
 })();
 }

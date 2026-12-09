@@ -6,10 +6,10 @@ It brings the team onto one page before building starts:
 
 - **Day timeline** from 09:00 to 18:30, with a live "now" line, the 16:45 repo deadline and a countdown to the next block
 - **Team-name ballot** with live shared votes, and a form where anyone can add a new name
-- **Rough day plan**, marked as a Claude suggestion
+- **Demo-first day plan** with stand-ups, a feature freeze and a recorded fallback, marked as a Claude suggestion
 - **Team cards** with intros and suggested focus areas that each person can edit
 - **Skills grid** that shows gaps (frontend, backend, data, design, pitch)
-- **Shared kickoff checklist** for the first ten minutes
+- **Shared team checklist** from repo setup to submission
 - **Two-minute demo script** with a speaking-time budget
 
 Teammates' details are placeholders in this public copy.
