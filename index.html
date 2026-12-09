@@ -217,6 +217,20 @@ th{font-size:11px;padding:6px 3px}td{padding:10px 3px}
 .addname{grid-template-columns:minmax(0,1fr)}.addname .nmi{display:none}
 }
 @media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+
+/* consistent boxes */
+:root{--r:14px;--r2:10px;--pad:20px;--gap:20px}
+.stub,.nm,.card,.addname{border-radius:var(--r)}
+.step,.sug,.edit,.status,.nmi,.tip{border-radius:var(--r2)}
+.nm,.card,.addname,.step{padding:var(--pad)}
+.stub{padding:16px var(--pad)}
+.nm,.card{border:1.5px solid var(--ink);gap:14px}
+.card.me{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.names,.cards,.steps,.beats{gap:var(--gap)}
+.addname{margin-top:var(--gap)}
+.sh{margin-bottom:24px}
+.sug{padding:14px 16px}
+@media(max-width:600px){:root{--pad:16px;--gap:14px}}
 </style>
 </head>
 <body>
