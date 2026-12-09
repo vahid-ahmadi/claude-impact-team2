@@ -252,7 +252,7 @@ header.wrap{padding-top:clamp(40px,5vw,64px);padding-bottom:32px}
   <div class="steps">
     <div class="step"><div class="num">1</div><div><b><i data-lucide="user-round"></i> Say who you are</b><p>So your vote and ticks show your initials.</p>
       <label for="me" class="note" style="display:block">I am</label><select id="me"><option value="">Choose your name</option></select><p class="note" id="meNote"></p></div></div>
-    <a class="step" href="#vote"><div class="num">2</div><div><b><i data-lucide="vote"></i> Vote for a team name</b><p>One vote each. Tap another name to switch, or tap your vote again to undo it. Everyone sees the count live.</p></div></a>
+    <a class="step" href="#vote"><div class="num">2</div><div><b><i data-lucide="vote"></i> Vote for a team name</b><p>Vote for as many names as you like. Tap a vote again to undo it. Everyone sees the count live.</p></div></a>
     <a class="step" href="#team"><div class="num">3</div><div><b><i data-lucide="id-card"></i> Check your card</b><p>Fix your intro and tick what you're strong at.</p></div></a>
   </div>
 
@@ -407,16 +407,17 @@ function renderBallot(){
  const ALL=allNames();
  const count={},who={};ALL.forEach(x=>{count[x.id]=0;who[x.id]=[];});
  const seen={};
- for(const u in rows){const v=rows[u].vote;const key=rows[u].rosterId||u;if(count[v]!==undefined&&!seen[key]){seen[key]=1;count[v]++;const r=rosterOf(u);who[v].push(r?r.ini:'?');}}
- const max=Math.max(0,...Object.values(count));const tied=Object.values(count).filter(v=>v===max).length>1;const myVote=mine().vote;const can=online&&!!myR();
+ for(const u in rows){const key=rows[u].rosterId||u;if(seen[key])continue;seen[key]=1;const r=rosterOf(u);votesOf(rows[u]).forEach(v=>{if(count[v]!==undefined){count[v]++;who[v].push(r?r.ini:'?');}});}
+ const max=Math.max(0,...Object.values(count));const tied=Object.values(count).filter(v=>v===max).length>1;const myVotes=votesOf(mine());const can=online&&!!myR();
  $('ballot').innerHTML=ALL.map(x=>{const c=count[x.id];const lead=max>0&&c===max&&!tied;const tie=max>0&&c===max&&tied;
   const byR=x.doc?ROSTER.find(r=>r.id===x.by):null;
   const extra=x.doc?`<span class="by">Suggested by ${esc(byR?byR.name.split(' ')[0]:'a teammate')}</span>${x.uid===meId?`<button class="rm" data-rm="${esc(x.doc)}">Remove my suggestion</button>`:''}`:'';
   const pips=Array.from({length:5},(_,i)=>i<who[x.id].length?`<span class="pip f">${esc(who[x.id][i])}</span>`:'<span class="pip"></span>').join('');
-  return `<div class="nm ${lead?'top':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${tie?', tied':lead?', leading':''}</div><button data-v="${x.id}" class="${myVote===x.id?'on':''}" ${can?'':'disabled'} aria-pressed="${myVote===x.id}" title="${myVote===x.id?'Tap again to take your vote back':'Vote for this name'}">${myVote===x.id?'Your vote, tap to undo':can?'Vote':online?'Pick your name first':'Offline'}</button></div>`;}).join('');
+  return `<div class="nm ${lead?'top':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${tie?', tied':lead?', leading':''}</div><button data-v="${x.id}" class="${myVotes.includes(x.id)?'on':''}" ${can?'':'disabled'} aria-pressed="${myVotes.includes(x.id)}" title="${myVotes.includes(x.id)?'Tap again to take your vote back':'Vote for this name'}">${myVotes.includes(x.id)?'Your vote, tap to undo':can?'Vote':online?'Pick your name first':'Offline'}</button></div>`;}).join('');
 }
 function cardData(r){let d=null;for(const u in rows){if(rows[u].rosterId===r.id&&(rows[u].intro||rows[u].chips||rows[u].wants))d=rows[u];}return d||{};}
 function cap(s){return s?s[0].toUpperCase()+s.slice(1):s;}
+function votesOf(r){r=r||{};if(Array.isArray(r.votes))return r.votes.filter(v=>typeof v==='string');return typeof r.vote==='string'?[r.vote]:[];}
 function renderCards(){
  if(editing)return;const me=myR();
  $('cards').innerHTML=ROSTER.map((r,i)=>{const d=cardData(r);const bio=typeof d.intro==='string'?d.intro:r.bio;const chips=d.chips||r.chips;const isMe=me===r.id;
@@ -454,7 +455,7 @@ function budget(){let tot=0;BEATS.forEach(([id])=>{const w=($('b_'+id).value.tri
 function renderAll(){renderPicker();renderBallot();renderCards();renderSkills();renderChecks();renderBeats();icons();}
 
 document.addEventListener('click',e=>{
- const v=e.target.closest('[data-v]');if(v&&!v.disabled){const undo=mine().vote===v.dataset.v;save({vote:undo?null:v.dataset.v,rosterId:myR()});renderAll();return;}
+ const v=e.target.closest('[data-v]');if(v&&!v.disabled){const id=v.dataset.v;const cur=votesOf(mine());save({votes:cur.includes(id)?cur.filter(x=>x!==id):[...cur,id],vote:null,rosterId:myR()});renderAll();return;}
  const ed=e.target.closest('[data-edit]');if(ed)openEdit(ed.dataset.edit);
  const rm=e.target.closest('[data-rm]');if(rm&&db){db.doc('ideas/'+rm.dataset.rm).delete().catch(()=>setStatus('Could not remove that suggestion. Try again.',true));}
 });
@@ -497,7 +498,7 @@ const timer=setTimeout(offline,10000);
   meId=await user.id();
   if(!meId){clearTimeout(timer);offline();return;}
   try{readOnly=(await user.can('data.write'))===false;}catch(e){}
-  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online&&!readOnly;online=!readOnly;setStatus(readOnly?'View only. To vote and edit, open this page signed in with the email address you were invited with.':'',readOnly);if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
+  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(!Array.isArray(x.votes))delete x.votes;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online&&!readOnly;online=!readOnly;setStatus(readOnly?'View only. To vote and edit, open this page signed in with the email address you were invited with.':'',readOnly);if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
   db.collection('ideas').onSnapshot(s=>{ideas=s.docs.map(d=>{const x=d.data()||{};return {id:'idea-'+d.id,doc:d.id,t:String(x.t||'').slice(0,40),why:String(x.why||'').slice(0,140),by:String(x.by||''),uid:x.uid,at:+x.at||0,ic:'lightbulb'};}).filter(x=>x.t).sort((a,b)=>a.at-b.at);renderBallot();icons();},()=>{});
   BEATS.forEach(([id])=>db.doc('sheet/beat_'+id).onSnapshot(s=>{const d=s.exists?s.data():null;demo=Object.assign({},demo,{[id]:d&&typeof d.v==='string'?d.v:''});renderBeats();},()=>{}));
  }catch(e){clearTimeout(timer);offline();}
