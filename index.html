@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Team 2 Call Sheet</title>
+<meta name="claude:search" content="A one-page call sheet for a hackathon team, styled like a film production sheet. It shows the day as a timeline with a rough build plan and a countdown, lets teammates vote on a team name with live tallies, introduces each person with suggested focus areas, and has a shared kickoff checklist and a two-minute demo script.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=IBM+Plex+Mono:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE a team's working sheet for one day: friendly, clear, nothing to decode
+   IDEA a film production call sheet: header boxes, the day as a strip, cast cards, stamped notes
+   PICTURE the day strip from 09:00 to 18:30 with our plan blocks, a live "now" line and the countdown
+   COLOUR white paper and black ink, signal red for deadlines and stamps, marker yellow for now, sky blue for build time
+   TYPE Archivo condensed heavy for headings and numerals, IBM Plex Sans body, Plex Mono for times only
+   LAYOUT header and strip full width, three steps, then vote, plan, team, checklist and demo; phone stacks to one column */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#111214);--ink:light-dark(#121316,#eceae6);--mute:light-dark(#5b5c60,#a6a5a1);--hair:light-dark(#dedcd6,#33343a);--panel:light-dark(#f5f4f0,#1a1b1f);--sig:light-dark(#d4001b,#ff5c61);--mark:light-dark(#ffdc2e,#e6c219);--build:light-dark(#cfe6ff,#20406a);--meet:light-dark(#e9e6df,#2c2c30);--demo:light-dark(#ffd6d6,#5a2025)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(4vw,16px)}
+h1,h2,h3{font-family:Archivo,"Arial Narrow",sans-serif;font-stretch:72%;font-weight:850;line-height:1.05;margin:0;text-wrap:balance}
+h1{font-size:clamp(44px,7vw,80px);letter-spacing:-.01em}
+h2{font-size:clamp(28px,3.2vw,38px)}
+h3{font-size:22px;font-stretch:85%;font-weight:800}
+.mono{font-family:"IBM Plex Mono",ui-monospace,monospace}
+.lead{font-size:18px;max-width:62ch;margin:10px 0 0}
+.note{font-size:14px;color:var(--mute);margin:6px 0 0}
+section{padding-top:48px}
+.sh{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:baseline;justify-content:space-between;border-top:6px solid var(--ink);padding-top:12px;margin-bottom:18px}
+.sh p{margin:0;color:var(--mute);font-size:15px;max-width:60ch}
+nav{border-bottom:1px solid var(--hair);background:var(--bg);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-block:6px}
+nav a{flex:none;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:10px 12px;border-radius:6px}
+nav a:hover{background:var(--panel)}
+nav a.active{background:var(--ink);color:var(--bg)}
+nav a{transition:background .2s,color .2s}
+nav{position:sticky;top:0}
+header{padding-top:clamp(24px,4vw,44px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+.stub{border:2px solid var(--ink);border-radius:12px;padding:12px 22px;min-width:260px;position:relative;background:var(--panel)}
+.stub::before,.stub::after{content:"";position:absolute;top:50%;width:18px;height:18px;margin-top:-9px;border-radius:50%;background:var(--bg)}
+.stub::before{left:-10px;border-right:2px solid var(--ink)}
+.stub::after{right:-10px;border-left:2px solid var(--ink)}
+.stub .k{font-size:14px;color:var(--mute)}
+.stub .big{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:clamp(40px,5vw,56px);line-height:1;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stub .what{font-weight:600}
+.stub.hot .big{color:var(--sig)}
+.boxes{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));border:2px solid var(--ink);border-width:2px 0 2px 2px;margin-top:22px}
+.boxes div{border-right:2px solid var(--ink);padding:8px 12px}
+.boxes b{display:block;font-size:13px;font-weight:500;color:var(--mute)}
+.boxes span{font-weight:600}
+.strip{margin-top:22px}
+.tl{position:relative;height:118px;border-bottom:2px solid var(--ink)}
+.blk{position:absolute;top:22px;bottom:0;border-left:2px solid var(--bg);padding:8px 8px;overflow:hidden;font-size:13px;line-height:1.25}
+.blk b{display:block;font-size:14px}
+.blk.meet,.blk.break{background:var(--meet)}
+.blk.build{background:var(--build)}
+.blk.scope{background:var(--mark)}
+.blk.demo,.blk.ship{background:var(--demo)}
+.blk.official{background:var(--ink);color:var(--bg)}
+.tick{position:absolute;top:0;font:500 12px "IBM Plex Mono",monospace;color:var(--mute);transform:translateX(-50%);white-space:nowrap}
+.dead{position:absolute;top:14px;bottom:-8px;width:3px;background:var(--sig);z-index:2}
+.dead span{position:absolute;top:-16px;left:6px;font:600 12px "IBM Plex Mono",monospace;color:var(--sig);white-space:nowrap}
+.nowl{position:absolute;top:14px;bottom:-8px;width:3px;background:var(--ink);z-index:3;display:none}
+.nowl::after{content:"now";position:absolute;bottom:-20px;left:50%;transform:translateX(-50%);font:600 12px "IBM Plex Mono",monospace;background:var(--mark);color:#121316;padding:0 4px;border-radius:3px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:28px}
+.step{background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;align-items:start}
+.step .num{font-family:Archivo,sans-serif;font-stretch:70%;font-weight:850;font-size:40px;line-height:.9}
+.step p{margin:0;font-size:15px}
+.step b{display:block;font-size:16px}
+.step select{margin-top:8px;width:100%}
+select,input[type=text],textarea{font:16px/1.4 "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:6px;padding:9px 10px;min-height:44px}
+textarea{width:100%;resize:vertical;min-height:70px}
+button{font:600 15px "IBM Plex Sans",sans-serif;color:var(--ink);background:var(--bg);border:1.5px solid var(--ink);border-radius:999px;padding:9px 18px;min-height:44px;cursor:pointer}
+button:hover{background:var(--panel)}
+button.on{background:var(--ink);color:var(--bg)}
+button[disabled]{opacity:.4;cursor:not-allowed}
+a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid var(--sig);outline-offset:2px}
+.status{font-size:14px;padding:10px 14px;border-radius:8px;background:var(--panel);margin-bottom:14px}
+.status.off{border-left:4px solid var(--sig)}
+.stamp{display:inline-block;border:1.5px solid var(--sig);color:var(--sig);font:600 12px/1.3 "IBM Plex Mono",monospace;padding:2px 8px;border-radius:4px;transform:rotate(-2deg);white-space:nowrap}
+.names{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
+.nm{border:2px solid var(--ink);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:8px}
+.nm.lead{background:var(--mark);color:#121316}
+.nm.lead p,.nm.lead .tally{color:#3a3a2a}
+.nm.lead button{border-color:#121316;color:#121316;background:transparent}
+.nm.lead button.on{background:#121316;color:#ffdc2e}
+.nm h3{font-size:26px}
+.nm p{margin:0;font-size:15px;color:var(--mute);flex:1}
+.votes{display:flex;gap:6px;min-height:30px;align-items:center}
+.pip{width:28px;height:28px;border-radius:50%;border:1.5px dashed var(--hair);display:grid;place-items:center;font:600 11px "IBM Plex Mono",monospace}
+.pip.f{border:0;background:var(--ink);color:var(--bg)}
+.nm.lead .pip{border-color:#8a7a20}.nm.lead .pip.f{background:#121316;color:#ffdc2e}
+.tally{font-size:13px;color:var(--mute)}
+.nm.idea{border-style:dashed}
+.nm .by{font-size:13px;color:var(--mute)}
+.nm.lead .by{color:#3a3a2a}
+.nm .rm{border:0;background:none;padding:4px 0;min-height:auto;font-weight:500;font-size:13px;color:var(--mute);text-decoration:underline;align-self:flex-start}
+.addname{display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:start;margin-top:14px;padding:16px;border:2px dashed var(--hair);border-radius:12px}
+.addname .row input{flex:1 1 180px}
+.addname .row input#newName{flex:1 1 160px;max-width:260px}
+.plan{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.plan li{display:grid;grid-template-columns:7.5em 14px minmax(0,1fr);gap:14px;padding:12px 6px;border-bottom:1px solid var(--hair);align-items:start}
+.plan li.now{background:color-mix(in srgb,var(--mark) 45%,transparent)}
+.plan .t{font:600 15px "IBM Plex Mono",monospace;white-space:nowrap}
+.plan .sw{width:14px;height:14px;border-radius:3px;margin-top:5px}
+.plan b{font-size:17px}
+.plan p{margin:2px 0 0;font-size:15px;color:var(--mute)}
+.sw.meet,.sw.break{background:var(--meet)}.sw.build{background:var(--build)}.sw.scope{background:var(--mark)}.sw.demo,.sw.ship{background:var(--demo)}.sw.official{background:var(--ink)}
+.plan li.sig .t,.plan li.sig b{color:var(--sig)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
+.card{border:1px solid var(--hair);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.card.me{border:2px solid var(--ink)}
+.who{display:flex;gap:12px;align-items:center}
+.av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:850 20px Archivo,sans-serif;font-stretch:80%;flex:none;color:#121316}
+.who b{font-size:18px;line-height:1.2}
+.card p{margin:0;font-size:15px}
+.blank{color:var(--mute);font-style:italic}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
+.sug{border-top:1px dashed var(--hair);padding-top:10px;display:grid;gap:6px;font-size:15px}
+.sug .note{margin:0}
+.edit{padding:12px;background:var(--panel);border-radius:8px;display:grid;gap:10px}
+.row{display:flex;flex-wrap:wrap;gap:8px}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,40px)}
+.two section{padding-top:48px}
+table{border-collapse:collapse;width:100%}
+th{font-size:13px;font-weight:600;color:var(--mute);border-bottom:2px solid var(--ink);padding:6px 6px;text-align:center}
+td{border-bottom:1px solid var(--hair);padding:10px 6px;text-align:center}
+td:first-child,th:first-child{text-align:left;font-weight:600}
+th.g{color:var(--sig)}
+.dot{display:inline-block;width:14px;height:14px;border-radius:50%;border:1.5px solid var(--hair)}
+.dot.y{background:var(--ink);border-color:var(--ink)}
+.check{list-style:none;padding:0;margin:0;border-top:2px solid var(--ink)}
+.check li{border-bottom:1px solid var(--hair)}
+.check label{display:flex;gap:12px;align-items:center;padding:10px 0;min-height:44px;cursor:pointer}
+.check input{width:22px;height:22px;accent-color:var(--sig);flex:none}
+.check .by{margin-left:auto;font-size:13px;color:var(--mute);white-space:nowrap}
+.check li.done .t{text-decoration:line-through;color:var(--mute)}
+.beats{display:grid;gap:12px}
+.beat label{display:flex;justify-content:space-between;gap:8px;font-weight:600;margin-bottom:4px}
+.beat label span{font-weight:400;color:var(--mute);font-size:13px;white-space:nowrap}
+.bar{height:14px;background:var(--hair);border-radius:7px;overflow:hidden;margin-top:8px}
+.bar i{display:block;height:100%;width:0;background:var(--ink);transition:width .4s}
+.over .bar i{background:var(--sig)}
+.rules{margin:0;padding-left:1.2em}
+.rules li{margin-bottom:8px}
+footer{margin:56px 0 40px;border-top:6px solid var(--ink);padding-top:12px;font-size:14px;color:var(--mute)}
+.scroll{overflow-x:auto}
+svg.lucide{width:1em;height:1em;vertical-align:-.12em;flex:none;stroke-width:2.2}
+h2 svg.lucide{width:.8em;height:.8em;vertical-align:-.04em;margin-right:4px}
+nav a svg.lucide,.boxes b svg.lucide{margin-right:3px}
+.nmi{width:46px;height:46px;border-radius:12px;background:var(--panel);display:grid;place-items:center}
+.nmi svg.lucide{width:26px;height:26px}
+.nm.lead .nmi{background:rgba(255,255,255,.6)}
+.plan .ic{width:22px;height:22px;margin-top:2px}
+.plan .ic svg.lucide{width:22px;height:22px}
+.plan li{grid-template-columns:7.5em 22px minmax(0,1fr)!important}
+.plan li.sig.now .t,.plan li.sig.now b{color:var(--ink)}
+.empty{color:var(--mute);font-size:13px;text-align:left!important;font-style:italic}
+@media(max-width:600px){.boxes{border-width:0 0 2px 2px}.boxes div{border-top:2px solid var(--ink)}}
+@media(max-width:860px){.two,.steps{grid-template-columns:minmax(0,1fr)}.two section+section{padding-top:24px}}
+@media(max-width:700px){.tl{display:none}.top{grid-template-columns:minmax(0,1fr)}.stub{min-width:0}.plan li{grid-template-columns:6.4em 12px minmax(0,1fr);gap:10px}}
+@media(prefers-reduced-motion:reduce){.bar i{transition:none}}
+</style>
+</head>
+<body>
+<header class="wrap">
+  <div class="top">
+    <div>
+      <h1>Team 2 call sheet</h1>
+      <p class="lead">Claude Impact Lab, Munich. One page so the five of us arrive knowing each other, with a name, a rough plan and a demo outline before building starts at 09:30.</p>
+    </div>
+    <div class="stub" id="stub"><div class="k">Next up</div><div class="big" id="cd">--:--</div><div class="what" id="cdw">Loading</div></div>
+  </div>
+  <div class="boxes">
+    <div><b><i data-lucide="calendar"></i> Date</b><span>Thu 10 December</span></div>
+    <div><b><i data-lucide="clock"></i> Arrive</b><span class="mono">09:00</span></div>
+    <div><b><i data-lucide="map-pin"></i> Where</b><span>KI-Campus Tucherpark, Sederanger 5</span></div>
+    <div><b><i data-lucide="git-branch"></i> Repo due</b><span class="mono" style="color:var(--sig)">16:45</span></div>
+    <div><b><i data-lucide="presentation"></i> Demos</b><span class="mono">17:00</span></div>
+  </div>
+  <div class="strip" aria-hidden="true"><div class="tl" id="tl"></div></div>
+</header>
+
+<nav aria-label="Sections"><div class="wrap"><a href="#vote"><i data-lucide="vote"></i> Vote on a name</a><a href="#plan"><i data-lucide="route"></i> Day plan</a><a href="#team"><i data-lucide="users"></i> The team</a><a href="#kick"><i data-lucide="list-checks"></i> First ten minutes</a><a href="#demo"><i data-lucide="mic"></i> Demo script</a><a href="#rules"><i data-lucide="shield-check"></i> Rules</a></div></nav>
+
+<main class="wrap">
+  <div class="steps">
+    <div class="step"><div class="num">1</div><div><b><i data-lucide="user-round"></i> Say who you are</b><p>So your vote and ticks show your initials.</p>
+      <label for="me" class="note" style="display:block">I am</label><select id="me"><option value="">Choose your name</option></select><p class="note" id="meNote"></p></div></div>
+    <div class="step"><div class="num">2</div><div><b><i data-lucide="vote"></i> Vote for a team name</b><p>One vote each, change it any time. Everyone sees the count live.</p></div></div>
+    <div class="step"><div class="num">3</div><div><b><i data-lucide="id-card"></i> Check your card</b><p>Fix your intro and tick what you're strong at.</p></div></div>
+  </div>
+
+  <section id="vote">
+    <div class="sh"><h2><i data-lucide="vote"></i> Vote on a name</h2><p>"Second Opinion" came from the team. The other four are alternatives from Claude, each with the thinking behind it.</p></div>
+    <div class="status" id="st">Connecting to the shared ballot…</div>
+    <div class="names" id="ballot"></div>
+    <form class="addname" id="addForm" autocomplete="off">
+      <span class="nmi"><i data-lucide="plus"></i></span>
+      <div class="af"><label for="newName"><b>Got a better name?</b> Add it to the ballot for everyone.</label>
+        <div class="row"><input type="text" id="newName" maxlength="40" placeholder="Team name"><input type="text" id="newWhy" maxlength="140" placeholder="Why it fits (optional)"><button type="submit" id="addBtn"><i data-lucide="plus"></i> Add</button></div>
+        <p class="note" id="addNote"></p></div>
+    </form>
+  </section>
+
+  <section id="plan">
+    <div class="sh"><h2><i data-lucide="route"></i> Day plan</h2><p><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span> A rough shape for the day. We'll redo it at 09:30 once we've picked a problem. Black rows are fixed by the organisers.</p></div>
+    <ul class="plan" id="planL"></ul>
+  </section>
+
+  <section id="team">
+    <div class="sh"><h2><i data-lucide="users"></i> The team</h2><p>Intros come from each person's own email. Focus areas are Claude's suggestions to help us split up fast, not assignments.</p></div>
+    <div class="cards" id="cards"></div>
+  </section>
+
+  <div class="two">
+    <section id="skills">
+      <div class="sh"><h2><i data-lucide="layout-grid"></i> Who covers what</h2></div>
+      <p class="note" style="margin:-8px 0 12px">Who's strongest on frontend, backend, data or design? A red heading means nobody has ticked it yet.</p>
+      <div class="scroll"><table><thead id="skH"></thead><tbody id="skB"></tbody></table></div>
+    </section>
+    <section id="kick">
+      <div class="sh"><h2><i data-lucide="list-checks"></i> First ten minutes</h2></div>
+      <p class="note" style="margin:-8px 0 12px">Shared: anyone can tick, and everyone sees who did.</p>
+      <ul class="check" id="chk"></ul>
+    </section>
+  </div>
+
+  <div class="two">
+    <section id="demo">
+      <div class="sh"><h2><i data-lucide="mic"></i> Demo script</h2></div>
+      <p class="note" style="margin:-8px 0 12px">Two minutes, no slides. Draft the four beats together; the bar estimates speaking time at about 150 words a minute.</p>
+      <div class="beats" id="beats"></div>
+      <div id="budget"><div class="bar"><i></i></div><p class="note" id="budT">0 of 120 seconds</p></div>
+    </section>
+    <section id="rules">
+      <div class="sh"><h2><i data-lucide="shield-check"></i> Rules</h2></div>
+      <ol class="rules">
+        <li>One public GitHub repo per team. Submit the link by 16:45.</li>
+        <li>All code is built on the day, by us. No finished projects brought in.</li>
+        <li>Everything is open, so add an MIT licence file.</li>
+        <li>No API keys, passwords or company data in the repo. Secrets go in <code>.env</code>, which goes in <code>.gitignore</code>. Never paste keys into this page either.</li>
+        <li>Demo: 2 minutes plus 30 seconds of questions. The next team plugs in while we answer, so have the laptop ready.</li>
+        <li>Bring a laptop, charger, display adapter and GitHub account, with Claude Code installed. API credits are handed out in the morning.</li>
+      </ol>
+    </section>
+  </div>
+  <footer>Made with Claude for Team 2. Names, focus areas, the plan and the demo beats are drafts for us to change together.</footer>
+</main>
+<script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js" integrity="sha384-ieG+IKD0d/ZPXyCBTMVAbqsQdns8QGJR/e26WMw7M4fkaI/rHcS/YIoi+ah9WGge" crossorigin="anonymous"></script>
+<script>
+{
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=id=>document.getElementById(id);
+const SKILLS=['Frontend','Backend','Data','Design','Pitch'];
+const COLORS=['#ffdc2e','#9fd0ff','#ffb3b3','#b9e6c9','#e0c8ff'];
+const ROSTER=[
+ {id:'vahid',name:'Vahid Ahmadi',ini:'VA',bio:'Research Associate at PolicyEngine. Builds open-source software that models the economy, simulates policy and gives AI agents tools for economic analysis, from household and firm models to live budget dashboards. Electrical engineer turned economist (Sharif, LMU, LSE; previously PwC). Latest paper: "Who Bears the AI Shock?"',focus:'Data, backend and the numbers: any modelling, simulation or "who does this affect" logic. Creates the repo, MIT licence and .gitignore in the first ten minutes.',beat:'In the demo: how we built it with Claude.',chips:['Backend','Data']},
+ {id:'mate1',name:'Teammate 1',ini:'T1',bio:'',focus:'Open. Tell us what you want to own on the day, and we will fit around it.',beat:'In the demo: a beat of your choice.',chips:[]},
+ {id:'mate2',name:'Teammate 2',ini:'T2',bio:'',focus:'Open. Tell us what you want to own on the day, and we will fit around it.',beat:'In the demo: a beat of your choice.',chips:[]},
+ {id:'mate3',name:'Teammate 3',ini:'T3',bio:'',focus:'Open. Tell us what you want to own on the day, and we will fit around it.',beat:'In the demo: a beat of your choice.',chips:[]},
+ {id:'mate4',name:'Teammate 4',ini:'T4',bio:'',focus:'Open. Tell us what you want to own on the day, and we will fit around it.',beat:'In the demo: a beat of your choice.',chips:[]}
+];
+const NAMES=[
+ {id:'second-opinion',ic:'messages-square',t:'Second Opinion',why:'Proposed by the team. A good AI tool should be the second opinion you can trust, never the only one.'},
+ {id:'glass-box',ic:'box',t:'Glass Box',why:'The opposite of a black box: AI whose reasoning and sources you can see. It fits a day where all code must be open.'},
+ {id:'fuenf-sinne',ic:'hand',t:'Fünf Sinne',why:'"Five senses": five people, each reading the problem a different way (law, product, AI, data and design).'},
+ {id:'proof-of-impact',ic:'badge-check',t:'Proof of Impact',why:'A twist on "proof of work" for an Impact Lab. We don\'t claim impact, we demo it working.'},
+ {id:'foehn',ic:'wind',t:'Föhn',why:'The warm Munich wind that clears the air until you can see the Alps. We turn a foggy problem into a clear view.'}
+];
+const PLAN=[
+ ['09:00','09:30','meet','Meet the team','Coffee, quick intros, read the problems on the wall.',0,'coffee'],
+ ['09:30','10:00','scope','Pick and scope','Choose one problem, write the one-sentence pitch, split roles, create the repo.',0,'target'],
+ ['10:00','12:30','build','Build version one','The thinnest thing that works end to end, built with Claude Code.',0,'hammer'],
+ ['12:30','13:00','break','Lunch and check-in','Food truck. Five minutes on what works, what is blocked and what we cut.',0,'utensils'],
+ ['13:00','15:30','build','Make it real','A real user path and real data, fix what breaks, make it clear on screen.',0,'wrench'],
+ ['15:30','16:15','demo','Freeze and rehearse','No new features. Run the two-minute demo three times.',0,'timer'],
+ ['16:15','16:45','ship','Ship the repo','README, MIT licence, no secrets, submit the link by 16:45.',1,'upload'],
+ ['16:45','17:00','demo','Get ready to plug in','Laptop charged, adapter in, demo open in one tab.',0,'plug'],
+ ['17:00','18:00','official','Demos','Two minutes plus 30 seconds of questions.',0,'presentation'],
+ ['18:00','18:30','official','Winners','',0,'trophy']
+];
+const CHECKS=[['repo','Public GitHub repo created'],['collab','All five added as collaborators'],['licence','MIT licence file added'],['env','.env in .gitignore, no keys committed'],['credits','Claude Code and API credits working'],['adapter','Display adapter tested for the demo'],['submit','Repo link submitted by 16:45']];
+const BEATS=[['p1','The problem and who it helps','One sentence.'],['p2','The working thing, live','What we click, in order.'],['p3','How we built it with Claude','The one thing worth telling.'],['p4','What we would do next','One step, not a roadmap.']];
+
+let db=null,meId=null,online=false,rows={},demo={},editing=false,pending=Promise.resolve();const bt={};
+let myRoster='';try{myRoster=localStorage.getItem('team2.roster')||''}catch(e){}
+const mine=()=>rows[meId]||{};
+const myR=()=>mine().rosterId||myRoster;
+const rosterOf=uid=>ROSTER.find(r=>r.id===(rows[uid]||{}).rosterId);
+function save(patch){if(!db||!meId)return;const next=Object.assign({},mine(),patch);rows[meId]=next;pending=pending.then(()=>db.doc('team/'+meId).set(next)).catch(()=>setStatus('That change did not save. Check your connection and try again.',true));}
+function setStatus(t,off){const s=$('st');s.textContent=t;s.className='status'+(off?' off':'');}
+
+/* time, always in Munich */
+const fmt=new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Berlin',year:'numeric',month:'numeric',day:'numeric',hour:'numeric',minute:'numeric',second:'numeric',hourCycle:'h23'});
+function nowMuc(){const p={};for(const x of fmt.formatToParts(new Date()))p[x.type]=x.value;return Date.UTC(+p.year,+p.month-1,+p.day,+p.hour,+p.minute,+p.second);}
+const at=t=>{const[h,m]=t.split(':');return Date.UTC(2026,11,10,+h,+m);};
+const T0=at('09:00'),T1=at('18:30'),pct=t=>(at(t)-T0)/(T1-T0)*100;
+function drawStrip(){
+ const ticks=['09:00','10:00','11:00','12:00','13:00','14:00','15:00','16:00','17:00','18:00'];
+ $('tl').innerHTML=ticks.map(t=>`<span class="tick" style="left:${pct(t)}%">${t}</span>`).join('')+
+  PLAN.map(p=>{const w=pct(p[1])-pct(p[0]);return `<div class="blk ${p[2]}" style="left:${pct(p[0])}%;width:${w}%" title="${esc(p[0]+' '+p[3])}">${w>7?`<b>${esc(p[3])}</b>`:''}</div>`;}).join('')+
+  `<div class="dead" style="left:${pct('16:45')}%"><span>repo 16:45</span></div><div class="nowl" id="nowl"></div>`;
+}
+function tick(){
+ const n=nowMuc();let cur=-1;PLAN.forEach((p,i)=>{if(at(p[0])<=n&&n<at(p[1]))cur=i;});
+ const nl=$('nowl');if(nl){if(n>=T0&&n<=T1){nl.style.display='block';nl.style.left=((n-T0)/(T1-T0)*100)+'%';}else nl.style.display='none';}
+ document.querySelectorAll('#planL li').forEach((li,i)=>li.classList.toggle('now',i===cur));
+ const marks=[...new Set(PLAN.flatMap(p=>[p[0],p[1]]))].map(t=>({t,ms:at(t)})).filter(x=>x.ms>n).sort((a,b)=>a.ms-b.ms);
+ const stub=$('stub');
+ if(!marks.length){$('cd').textContent='Wrap';$('cdw').textContent='Thank you, Team 2';stub.classList.remove('hot');return;}
+ const nx=marks[0];const starts=PLAN.find(p=>p[0]===nx.t);
+ const label=nx.t==='16:45'?'Repo deadline':starts?starts[3]:'Wrap';
+ let s=Math.floor((nx.ms-n)/1000);const d=Math.floor(s/86400);s%=86400;const h=Math.floor(s/3600),m=Math.floor(s%3600/60),sec=s%60;
+ $('cd').textContent=d>0?`${d}d ${h}h ${String(m).padStart(2,'0')}m`:`${h}:${String(m).padStart(2,'0')}:${String(sec).padStart(2,'0')}`;
+ $('cdw').textContent=`${label} at ${nx.t}`;
+ stub.classList.toggle('hot',nx.t==='16:45'||(d===0&&h===0&&m<15));
+}
+const icons=()=>{try{if(window.lucide)window.lucide.createIcons();}catch(e){}};
+function renderPlan(){$('planL').innerHTML=PLAN.map(p=>`<li class="${p[5]?'sig':''}"><span class="t">${p[0]}–${p[1]}</span><span class="ic"><i data-lucide="${p[6]}"></i></span><div><b>${esc(p[3])}</b>${p[4]?`<p>${esc(p[4])}</p>`:''}</div></li>`).join('');}
+
+function renderPicker(){
+ const taken={};for(const u in rows){if(u!==meId&&rows[u].rosterId)taken[rows[u].rosterId]=1;}
+ const val=myR();
+ $('me').innerHTML='<option value="">Choose your name</option>'+ROSTER.map(r=>`<option value="${r.id}" ${r.id===val?'selected':''}>${esc(r.name)}${taken[r.id]?' (already picked)':''}</option>`).join('');
+ $('meNote').textContent=val&&taken[val]?'Someone else already picked this name.':(val?'':'Pick your name to vote and tick.');
+}
+let ideas=[];
+const allNames=()=>NAMES.concat(ideas);
+function renderBallot(){
+ const ALL=allNames();
+ const count={},who={};ALL.forEach(x=>{count[x.id]=0;who[x.id]=[];});
+ const seen={};
+ for(const u in rows){const v=rows[u].vote;const key=rows[u].rosterId||u;if(count[v]!==undefined&&!seen[key]){seen[key]=1;count[v]++;const r=rosterOf(u);who[v].push(r?r.ini:'?');}}
+ const max=Math.max(0,...Object.values(count));const myVote=mine().vote;const can=online&&!!myR();
+ $('ballot').innerHTML=ALL.map(x=>{const c=count[x.id];const lead=max>0&&c===max;
+  const byR=x.doc?ROSTER.find(r=>r.id===x.by):null;
+  const extra=x.doc?`<span class="by">Suggested by ${esc(byR?byR.name.split(' ')[0]:'a teammate')}</span>${x.uid===meId?`<button class="rm" data-rm="${esc(x.doc)}">Remove my suggestion</button>`:''}`:'';
+  const pips=Array.from({length:5},(_,i)=>i<who[x.id].length?`<span class="pip f">${esc(who[x.id][i])}</span>`:'<span class="pip"></span>').join('');
+  return `<div class="nm ${lead?'lead':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${lead?', leading':''}</div><button data-v="${x.id}" class="${myVote===x.id?'on':''}" ${can?'':'disabled'} aria-pressed="${myVote===x.id}">${myVote===x.id?'Your vote':'Vote'}</button></div>`;}).join('');
+}
+function cardData(r){let d=null;for(const u in rows){if(rows[u].rosterId===r.id&&(rows[u].intro||rows[u].chips||rows[u].wants))d=rows[u];}return d||{};}
+function renderCards(){
+ if(editing)return;const me=myR();
+ $('cards').innerHTML=ROSTER.map((r,i)=>{const d=cardData(r);const bio=typeof d.intro==='string'?d.intro:r.bio;const chips=d.chips||r.chips;const isMe=me===r.id;
+  return `<article class="card ${isMe?'me':''}"><div class="who"><span class="av" style="background:${COLORS[i]}">${r.ini}</span><div><b>${esc(r.name)}</b>${isMe?'<div class="note" style="margin:0">That\'s you</div>':''}</div></div>${bio?`<p>${esc(bio)}</p>`:`<p class="blank">Yours to fill, ${esc(r.name.split(' ')[0])}. Pick your name at the top, then add two lines about you.</p>`}${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}${d.wants?`<p><b><i data-lucide="flag"></i> Wants to do:</b> ${esc(d.wants)}</p>`:''}<div class="sug"><span><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span></span><span><i data-lucide="crosshair"></i> ${esc(r.focus)}</span><p class="note"><i data-lucide="mic"></i> ${esc(r.beat)}</p></div>${isMe&&online?`<div><button data-edit="${r.id}"><i data-lucide="pencil"></i> Edit my card</button></div>`:''}</article>`;}).join('');
+}
+function openEdit(id){
+ if(editing)return;
+ const r=ROSTER.find(x=>x.id===id);const d=cardData(r);const chips=new Set(d.chips||r.chips);editing=true;
+ const card=document.querySelector(`[data-edit="${id}"]`).closest('.card');
+ const box=document.createElement('div');box.className='edit';
+ box.innerHTML=`<label for="eIntro"><b>About you, two lines</b></label><textarea id="eIntro" maxlength="400"></textarea><div><b>Strong at</b><div class="row" style="margin-top:6px">${SKILLS.map(s=>`<button type="button" data-chip="${s}" class="${chips.has(s)?'on':''}" aria-pressed="${chips.has(s)}">${s}</button>`).join('')}</div></div><label for="eWants"><b>What I want to do on the day</b></label><input type="text" id="eWants" maxlength="160"><div class="row"><button type="button" id="eSave" class="on">Save</button><button type="button" id="eCancel">Cancel</button></div>`;
+ card.appendChild(box);icons();$('eIntro').value=typeof d.intro==='string'?d.intro:r.bio;$('eWants').value=d.wants||'';
+ box.addEventListener('click',e=>{const c=e.target.closest('[data-chip]');if(c){const s=c.dataset.chip;chips.has(s)?chips.delete(s):chips.add(s);c.classList.toggle('on',chips.has(s));c.setAttribute('aria-pressed',chips.has(s));}});
+ $('eSave').onclick=()=>{save({intro:$('eIntro').value.trim(),wants:$('eWants').value.trim(),chips:[...chips],rosterId:id});editing=false;renderAll();};
+ $('eCancel').onclick=()=>{editing=false;renderCards();icons();};
+}
+function renderSkills(){
+ const have={};SKILLS.forEach(s=>have[s]=0);
+ const body=ROSTER.map(r=>{const chips=cardData(r).chips||r.chips;chips.forEach(c=>{if(have[c]!==undefined)have[c]++;});if(!chips.length)return `<tr><td>${esc(r.name.split(' ')[0])}</td><td colspan="${SKILLS.length}" class="empty">Not filled in yet</td></tr>`;return `<tr><td>${esc(r.name.split(' ')[0])}</td>${SKILLS.map(s=>`<td><span class="dot ${chips.includes(s)?'y':''}" role="img" aria-label="${chips.includes(s)?'yes':'no'}"></span></td>`).join('')}</tr>`;}).join('');
+ $('skH').innerHTML=`<tr><th>Who</th>${SKILLS.map(s=>`<th class="${have[s]?'':'g'}">${s}</th>`).join('')}</tr>`;
+ $('skB').innerHTML=body;
+}
+function renderChecks(){
+ const myChecks=mine().checks||[];
+ $('chk').innerHTML=CHECKS.map(([id,t])=>{const by=[];for(const u in rows){if((rows[u].checks||[]).includes(id)){const r=rosterOf(u);by.push(r?r.ini:'?');}}
+  const done=by.length>0;return `<li class="${done?'done':''}"><label><input type="checkbox" data-c="${id}" ${done?'checked':''} ${online&&myR()&&(!done||myChecks.includes(id))?'':'disabled'}><span class="t">${esc(t)}</span><span class="by">${by.length?'by '+esc(by.join(' ')):''}</span></label></li>`;}).join('');
+}
+function renderBeats(){
+ if(!$('beats').children.length)$('beats').innerHTML=BEATS.map(([id,t,h])=>`<div class="beat"><label for="b_${id}">${esc(t)} <span id="w_${id}">0 s</span></label><textarea id="b_${id}" data-b="${id}" placeholder="${esc(h)}" maxlength="600"></textarea></div>`).join('');
+ BEATS.forEach(([id])=>{const el=$('b_'+id);if(document.activeElement!==el&&!bt[id]&&typeof demo[id]==='string')el.value=demo[id];el.disabled=!online;});
+ budget();
+}
+function budget(){let tot=0;BEATS.forEach(([id])=>{const w=($('b_'+id).value.trim().match(/\S+/g)||[]).length;const s=Math.round(w/2.5);tot+=s;$('w_'+id).textContent=s+' s';});
+ const b=$('budget');b.classList.toggle('over',tot>120);b.querySelector('i').style.width=Math.min(100,tot/120*100)+'%';$('budT').textContent=`${tot} of 120 seconds${tot>120?'. Cut something.':''}`;}
+function renderAll(){renderPicker();renderBallot();renderCards();renderSkills();renderChecks();renderBeats();icons();}
+
+document.addEventListener('click',e=>{
+ const v=e.target.closest('[data-v]');if(v&&!v.disabled){save({vote:v.dataset.v,rosterId:myR()});renderAll();return;}
+ const ed=e.target.closest('[data-edit]');if(ed)openEdit(ed.dataset.edit);
+ const rm=e.target.closest('[data-rm]');if(rm&&db){db.doc('ideas/'+rm.dataset.rm).delete().catch(()=>setStatus('Could not remove that suggestion. Try again.',true));}
+});
+$('addForm').addEventListener('submit',e=>{
+ e.preventDefault();const note=$('addNote');
+ const t=$('newName').value.trim().replace(/\s+/g,' ');const why=$('newWhy').value.trim();
+ if(!online||!db||!meId){note.textContent='Adding names needs the live ballot. Reply-all with your idea instead.';return;}
+ if(!myR()){note.textContent='Pick your name in step 1 first, so we know who suggested it.';$('me').focus();return;}
+ if(!t){note.textContent='Type a name first.';$('newName').focus();return;}
+ if(allNames().some(x=>x.t.toLowerCase()===t.toLowerCase())){note.textContent='That name is already on the ballot.';return;}
+ const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+ $('addBtn').disabled=true;
+ db.doc('ideas/'+id).set({t,why,by:myR(),uid:meId,at:Date.now()}).then(()=>{$('newName').value='';$('newWhy').value='';note.textContent='Added. Everyone can vote on it now.';}).catch(()=>{note.textContent='That did not save. Check your connection and try again.';}).finally(()=>{$('addBtn').disabled=false;});
+});
+$('me').addEventListener('change',e=>{myRoster=e.target.value;try{localStorage.setItem('team2.roster',myRoster)}catch(x){}if(online)save({rosterId:myRoster});editing=false;renderAll();});
+$('chk').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const set=new Set(mine().checks||[]);e.target.checked?set.add(id):set.delete(id);save({checks:[...set],rosterId:myR()});renderChecks();icons();});
+$('beats').addEventListener('input',e=>{const id=e.target.dataset.b;if(!id)return;budget();clearTimeout(bt[id]);bt[id]=setTimeout(()=>{bt[id]=0;if(!db)return;demo=Object.assign({},demo,{[id]:$('b_'+id).value});db.doc('sheet/demo').set(demo).catch(()=>setStatus('The demo draft did not save. Try again.',true));},800);});
+
+function offline(){if(online)return;setStatus('Voting is offline in this view. You can read everything here; reply-all with your vote instead.',true);renderAll();}
+/* highlight the nav link for the section in view */
+const navLinks=[...document.querySelectorAll('nav a')];
+const spyIds=navLinks.map(a=>a.getAttribute('href').slice(1));
+function spy(){
+ const line=window.innerHeight*0.3;let cur='';
+ for(const id of spyIds){const el=$(id);if(el&&el.getBoundingClientRect().top<=line)cur=id;}
+ if(window.innerHeight+window.scrollY>=document.documentElement.scrollHeight-4)cur=spyIds[spyIds.length-1];
+ navLinks.forEach(a=>{const on=a.getAttribute('href')==='#'+cur;if(on!==a.classList.contains('active')){a.classList.toggle('active',on);if(on){a.setAttribute('aria-current','true');const bar=a.parentElement;bar.scrollTo({left:a.offsetLeft-16,behavior:'smooth'});}else a.removeAttribute('aria-current');}});
+}
+let spyQueued=false;
+window.addEventListener('scroll',()=>{if(!spyQueued){spyQueued=true;requestAnimationFrame(()=>{spyQueued=false;spy();});}},{passive:true});
+window.addEventListener('resize',spy);
+drawStrip();renderPlan();renderAll();icons();tick();spy();setInterval(tick,1000);
+const timer=setTimeout(offline,10000);
+(async()=>{
+ try{
+  if(!window.claude||!window.claude.use){clearTimeout(timer);offline();return;}
+  db=await window.claude.use('db');const user=await window.claude.use('user');
+  if(!db||!user){clearTimeout(timer);offline();return;}
+  meId=await user.id();
+  if(!meId){clearTimeout(timer);offline();return;}
+  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online;online=true;setStatus('Live: votes, cards and ticks update for everyone as they happen.');if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
+  db.collection('ideas').onSnapshot(s=>{ideas=s.docs.map(d=>{const x=d.data()||{};return {id:'idea-'+d.id,doc:d.id,t:String(x.t||'').slice(0,40),why:String(x.why||'').slice(0,140),by:String(x.by||''),uid:x.uid,at:+x.at||0,ic:'lightbulb'};}).filter(x=>x.t).sort((a,b)=>a.at-b.at);renderBallot();icons();},()=>{});
+  db.doc('sheet/demo').onSnapshot(s=>{demo=s.exists?Object.assign({},s.data()):{};renderBeats();},()=>{});
+ }catch(e){clearTimeout(timer);offline();}
+})();
+}
+</script>
+</body>
+</html>
