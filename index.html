@@ -473,6 +473,7 @@ $('me').addEventListener('change',e=>{myRoster=e.target.value;try{localStorage.s
 $('chk').addEventListener('change',e=>{const id=e.target.dataset.c;if(!id)return;const set=new Set(mine().checks||[]);e.target.checked?set.add(id):set.delete(id);save({checks:[...set],rosterId:myR()});renderChecks();icons();});
 $('beats').addEventListener('input',e=>{const id=e.target.dataset.b;if(!id)return;budget();clearTimeout(bt[id]);bt[id]=setTimeout(()=>{bt[id]=0;if(!db)return;demo=Object.assign({},demo,{[id]:$('b_'+id).value});db.doc('sheet/beat_'+id).set({v:demo[id]}).catch(()=>setStatus('The demo draft did not save. Try again.',true));},800);});
 
+let readOnly=false;
 function offline(){if(online)return;setStatus('Voting is offline in this view. You can read everything here; reply-all with your vote instead.',true);renderAll();}
 /* highlight the nav link for the section in view */
 const navLinks=[...document.querySelectorAll('nav a')];
@@ -495,7 +496,8 @@ const timer=setTimeout(offline,10000);
   if(!db||!user){clearTimeout(timer);offline();return;}
   meId=await user.id();
   if(!meId){clearTimeout(timer);offline();return;}
-  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online;online=true;setStatus('');if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
+  try{readOnly=(await user.can('data.write'))===false;}catch(e){}
+  db.collection('team').onSnapshot(snap=>{clearTimeout(timer);rows={};snap.docs.forEach(d=>{const x=Object.assign({},d.data());if(!Array.isArray(x.chips))delete x.chips;if(!Array.isArray(x.checks))delete x.checks;if(typeof x.intro!=='string')delete x.intro;rows[d.id]=x;});const first=!online&&!readOnly;online=!readOnly;setStatus(readOnly?'View only. To vote and edit, open this page signed in with the email address you were invited with.':'',readOnly);if(first&&myRoster&&!mine().rosterId)save({rosterId:myRoster});renderAll();},()=>{clearTimeout(timer);online=false;offline();});
   db.collection('ideas').onSnapshot(s=>{ideas=s.docs.map(d=>{const x=d.data()||{};return {id:'idea-'+d.id,doc:d.id,t:String(x.t||'').slice(0,40),why:String(x.why||'').slice(0,140),by:String(x.by||''),uid:x.uid,at:+x.at||0,ic:'lightbulb'};}).filter(x=>x.t).sort((a,b)=>a.at-b.at);renderBallot();icons();},()=>{});
   BEATS.forEach(([id])=>db.doc('sheet/beat_'+id).onSnapshot(s=>{const d=s.exists?s.data():null;demo=Object.assign({},demo,{[id]:d&&typeof d.v==='string'?d.v:''});renderBeats();},()=>{}));
  }catch(e){clearTimeout(timer);offline();}
