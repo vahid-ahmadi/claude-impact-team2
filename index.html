@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Team 2 Call Sheet</title>
+<title>Team 2 HQ</title>
 <meta name="claude:search" content="A one-page call sheet for a hackathon team, styled like a film production sheet. It shows the day as a timeline with a rough build plan and a countdown, lets teammates vote on a team name with live tallies, introduces each person with suggested focus areas, and has a shared kickoff checklist and a two-minute demo script.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -136,8 +136,11 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .plan p{margin:2px 0 0;font-size:15px;color:var(--mute)}
 .sw.meet,.sw.break{background:var(--meet)}.sw.build{background:var(--build)}.sw.scope{background:var(--mark)}.sw.demo,.sw.ship{background:var(--demo)}.sw.official{background:var(--ink)}
 .plan li.sig .t,.plan li.sig b{color:var(--sig)}
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:14px}
-.card{border:1px solid var(--hair);border-radius:12px;padding:16px;display:flex;flex-direction:column;gap:10px;background:var(--bg)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;align-items:stretch}
+.card{border:1px solid var(--hair);border-radius:14px;padding:22px;display:flex;flex-direction:column;gap:16px;background:var(--bg)}
+.card>p{line-height:1.6;color:var(--ink)}
+.card .you{display:inline-block;margin-left:8px;font:600 11px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.05em;background:var(--ink);color:var(--bg);border-radius:4px;padding:2px 6px;vertical-align:2px}
+.card>div:last-child:has(button){margin-top:auto}
 .card.me{border:2px solid var(--ink)}
 .who{display:flex;gap:12px;align-items:center}
 .av{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font:850 20px Archivo,sans-serif;font-stretch:80%;flex:none;color:#121316}
@@ -146,7 +149,10 @@ a:focus-visible,button:focus-visible,select:focus-visible,input:focus-visible,te
 .blank{color:var(--mute);font-style:italic}
 .chips{display:flex;flex-wrap:wrap;gap:6px}
 .chip{font-size:13px;border:1px solid var(--hair);border-radius:999px;padding:2px 10px}
-.sug{border-top:1px dashed var(--hair);padding-top:10px;display:grid;gap:6px;font-size:15px}
+.sug{margin-top:auto;background:var(--panel);border-radius:10px;padding:14px 16px;display:grid;gap:10px;font-size:15px;justify-items:start}
+.sug dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 14px;margin:0;width:100%}
+.sug dt{font:600 12px "IBM Plex Mono",monospace;text-transform:uppercase;letter-spacing:.04em;color:var(--mute);padding-top:3px;white-space:nowrap;display:flex;align-items:center;gap:5px}
+.sug dd{margin:0;font-size:14.5px;line-height:1.5}
 .sug .note{margin:0}
 .edit{padding:12px;background:var(--panel);border-radius:8px;display:grid;gap:10px}
 .row{display:flex;flex-wrap:wrap;gap:8px}
@@ -217,7 +223,7 @@ th{font-size:11px;padding:6px 3px}td{padding:10px 3px}
 <header class="wrap">
   <div class="top">
     <div>
-      <h1>Team 2</h1>
+      <h1>Team 2 HQ</h1>
       <p class="lead">Claude Impact Lab, Thu 10 December, KI-Campus Tucherpark, Munich. Meet the team, pick a name, know the plan.</p>
     </div>
     <div class="stub" id="stub"><div class="k">Next up <span class="live">live</span></div><div class="what" id="cdw">Loading</div><div class="big" id="cd">--:--</div><div class="unit" id="cdu"></div><div class="nowtxt" id="cdn"></div></div>
@@ -248,24 +254,24 @@ th{font-size:11px;padding:6px 3px}td{padding:10px 3px}
   </section>
 
   <section id="plan">
-    <div class="sh"><h2><i data-lucide="route"></i> Day plan</h2><p><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span> A rough shape for the day. We'll redo it at 09:30 once we've picked a problem. Black rows are fixed by the organisers.</p></div>
+    <div class="sh"><h2><i data-lucide="route"></i> Day plan</h2><p><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span> A rough plan. Black rows are fixed.</p></div>
     <ul class="plan" id="planL"></ul>
   </section>
 
   <section id="team">
-    <div class="sh"><h2><i data-lucide="users"></i> The team</h2><p>Intros come from each person's own email. Focus areas are Claude's suggestions to help us split up fast, not assignments.</p></div>
+    <div class="sh"><h2><i data-lucide="users"></i> The team</h2><p>Focus areas are suggestions, not assignments.</p></div>
     <div class="cards" id="cards"></div>
   </section>
 
   <div class="two">
     <section id="skills">
       <div class="sh"><h2><i data-lucide="layout-grid"></i> Who covers what</h2></div>
-      <p class="note" style="margin:-8px 0 12px">Who's strongest on frontend, backend, data or design? A red heading means nobody has ticked it yet.</p>
+      <p class="note" style="margin:-8px 0 12px">Red heading: nobody has it yet.</p>
       <div class="scroll"><table><thead id="skH"></thead><tbody id="skB"></tbody></table></div>
     </section>
     <section id="kick">
       <div class="sh"><h2><i data-lucide="list-checks"></i> Team checklist</h2></div>
-      <p class="note" style="margin:-8px 0 12px">Shared: anyone can tick, and everyone sees who did.</p>
+      <p class="note" style="margin:-8px 0 12px">Anyone can tick.</p>
       <ul class="check" id="chk"></ul>
     </section>
   </div>
@@ -273,7 +279,7 @@ th{font-size:11px;padding:6px 3px}td{padding:10px 3px}
   <div class="two">
     <section id="demo">
       <div class="sh"><h2><i data-lucide="mic"></i> Demo script</h2></div>
-      <p class="note" style="margin:-8px 0 12px">Two minutes, no slides. Draft the four beats together; the bar estimates speaking time at about 150 words a minute.</p>
+      <p class="note" style="margin:-8px 0 12px">Two minutes, no slides.</p>
       <div class="beats" id="beats"></div>
       <div id="budget"><div class="bar"><i></i></div><p class="note" id="budT">0 of 120 seconds</p></div>
     </section>
@@ -395,10 +401,11 @@ function renderBallot(){
   return `<div class="nm ${lead?'top':''} ${x.doc?'idea':''}"><span class="nmi"><i data-lucide="${x.ic}"></i></span><h3>${esc(x.t)}</h3><p>${esc(x.why||'No reason given yet.')}</p>${extra}<div class="votes" aria-label="${c} of 5 votes">${pips}</div><div class="tally">${c} of 5${tie?', tied':lead?', leading':''}</div><button data-v="${x.id}" class="${myVote===x.id?'on':''}" ${can?'':'disabled'} aria-pressed="${myVote===x.id}" title="${myVote===x.id?'Tap again to take your vote back':'Vote for this name'}">${myVote===x.id?'Your vote, tap to undo':can?'Vote':online?'Pick your name first':'Offline'}</button></div>`;}).join('');
 }
 function cardData(r){let d=null;for(const u in rows){if(rows[u].rosterId===r.id&&(rows[u].intro||rows[u].chips||rows[u].wants))d=rows[u];}return d||{};}
+function cap(s){return s?s[0].toUpperCase()+s.slice(1):s;}
 function renderCards(){
  if(editing)return;const me=myR();
  $('cards').innerHTML=ROSTER.map((r,i)=>{const d=cardData(r);const bio=typeof d.intro==='string'?d.intro:r.bio;const chips=d.chips||r.chips;const isMe=me===r.id;
-  return `<article class="card ${isMe?'me':''}"><div class="who"><span class="av" style="background:${COLORS[i]}">${r.ini}</span><div><b>${esc(r.name)}</b>${isMe?'<div class="note" style="margin:0">That\'s you</div>':''}</div></div>${bio?`<p>${esc(bio)}</p>`:`<p class="blank">Yours to fill, ${esc(r.name.split(' ')[0])}. Pick your name at the top, then add two lines about you.</p>`}${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}${d.wants?`<p><b><i data-lucide="flag"></i> Wants to do:</b> ${esc(d.wants)}</p>`:''}<div class="sug"><span><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span></span><span><i data-lucide="crosshair"></i> ${esc(r.focus)}</span><p class="note"><i data-lucide="mic"></i> ${esc(r.beat)}</p></div>${isMe&&online?`<div><button data-edit="${r.id}"><i data-lucide="pencil"></i> Edit my card</button></div>`:''}</article>`;}).join('');
+  return `<article class="card ${isMe?'me':''}"><div class="who"><span class="av" style="background:${COLORS[i]}">${r.ini}</span><div><b>${esc(r.name)}</b>${isMe?'<span class="you">You</span>':''}</div></div>${bio?`<p>${esc(bio)}</p>`:`<p class="blank">Yours to fill, ${esc(r.name.split(' ')[0])}. Pick your name at the top, then add two lines about you.</p>`}${chips.length?`<div class="chips">${chips.map(c=>`<span class="chip">${esc(c)}</span>`).join('')}</div>`:''}${d.wants?`<p><b><i data-lucide="flag"></i> Wants to do:</b> ${esc(d.wants)}</p>`:''}<div class="sug"><span class="stamp"><i data-lucide="sparkles"></i> Claude suggestion</span><dl><dt><i data-lucide="crosshair"></i> Focus</dt><dd>${esc(r.focus)}</dd><dt><i data-lucide="mic"></i> Demo</dt><dd>${esc(cap(r.beat.replace(/^In the demo:\s*/,'')))}</dd></dl></div>${isMe&&online?`<div><button data-edit="${r.id}"><i data-lucide="pencil"></i> Edit my card</button></div>`:''}</article>`;}).join('');
 }
 function openEdit(id){
  if(editing)return;
