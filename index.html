@@ -317,15 +317,15 @@ const NAMES=[
  {id:'impact-factor',ic:'flask-conical',t:'Impact Factor',why:'The lab world\'s favourite score, borrowed for an Impact Lab. We aim to be the factor that turns an idea into something that works by 16:45.'}
 ];
 const PLAN=[
- ['09:00','09:30','meet','Meet and read the wall','Intros, then everyone reads the problems alone and brings a top two. Vahid creates the public repo with .gitignore and MIT licence before any code.',0,'coffee'],
- ['09:30','10:00','scope','Pick it, write the demo first','Decide by 09:40. Write the one-sentence pitch and the four demo beats, then build only what the beats show. Name owners: build, demo driver, README, and one person saving Claude prompts and screenshots.',0,'target'],
- ['10:00','12:15','build','Walking skeleton','One path from input to result on screen, fake data allowed, built with Claude Code. 11:15 stand-up: five minutes, who is blocked.',0,'hammer'],
- ['12:15','13:00','break','Lunch, show and cut','Before food: run it end to end on the demo laptop. Over food: agree what we cut. Submit the repo link now if the form allows.',0,'utensils'],
- ['13:00','15:00','build','Make the demo path real','Real data on the demo path only, nothing the beats do not show. Our product lead drafts the README. Test the laptop on the projector if we can. 14:00 stand-up.',0,'wrench'],
- ['15:00','15:45','demo','Freeze, record, rehearse','No new features, only fixes on the demo path. Record a two-minute screen capture as the fallback. First timed run.',0,'video'],
- ['15:45','16:45','ship','Ship the repo','README, MIT licence, secrets check, fresh clone runs. Aim to submit by 16:30; 16:45 is the hard limit. Speakers do two more timed runs meanwhile.',1,'upload'],
- ['16:45','17:00','demo','Plug-in drill','Charger and adapter in, demo open in one tab, notifications off, zoom up, recording ready. Nobody touches the code.',0,'plug'],
- ['17:00','18:00','official','Demos','Two minutes plus 30 seconds of questions. Problem, live thing, how we built it with Claude, what is next.',0,'presentation'],
+ ['09:00','09:30','meet','Meet and read the wall','Intros, read the problems, bring a top two. Repo set up before any code.',0,'coffee'],
+ ['09:30','10:00','scope','Pick it, write the demo first','Decide by 09:40. Write the pitch and four demo beats. Name owners.',0,'target'],
+ ['10:00','12:15','build','Walking skeleton','One path from input to result, fake data is fine. 11:15 stand-up.',0,'hammer'],
+ ['12:15','13:00','break','Lunch, show and cut','Run it end to end, then agree what to cut.',0,'utensils'],
+ ['13:00','15:00','build','Make the demo path real','Real data on the demo path only. README drafted. 14:00 stand-up.',0,'wrench'],
+ ['15:00','15:45','demo','Freeze, record, rehearse','No new features. Record a fallback video. First timed run.',0,'video'],
+ ['15:45','16:45','ship','Ship the repo','README, licence, secrets check. Submit by 16:30, 16:45 at the latest.',1,'upload'],
+ ['16:45','17:00','demo','Plug-in drill','Laptop plugged in, demo open, notifications off. Hands off the code.',0,'plug'],
+ ['17:00','18:00','official','Demos','Two minutes plus questions: problem, live demo, how we built it, what next.',0,'presentation'],
  ['18:00','18:30','official','Winners','',0,'trophy']
 ];
 const CHECKS=[['repo','Public GitHub repo created'],['collab','All five added as collaborators'],['licence','MIT licence file added'],['env','.env in .gitignore, no keys committed'],['credits','Claude Code and API credits working'],['adapter','Display adapter tested for the demo'],['readme','README written'],['fallback','Fallback demo recording saved'],['submit','Repo link submitted by 16:45']];
